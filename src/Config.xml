@@ -11,6 +11,7 @@
 	<wsdlServ>http://localhost/ws_servicios_datalatam1/Service.asmx?wsdl</wsdlServ>
 	<wsdlServPLD>http://localhost/ws_servicios_datalatam1/ServicePLD.asmx?wsdl</wsdlServPLD>
 	<wsdlMail>http://datacredit.webredirect.org/ws_servicios_datalatam1/ServiceMail.asmx?wsdl</wsdlMail>
+	<wsdlExp>http://localhost/ws_servicios_datalatam1/Uploader.ashx</wsdlExp>
 	<wsdlExpXls>http://localhost/ExpExcelJson/ExcelLib.aspx</wsdlExpXls>
 	<wsdlCC>http://150.150.23.11/ws_consCirc_datalatam1/service.asmx?wsdl</wsdlCC>
 	
