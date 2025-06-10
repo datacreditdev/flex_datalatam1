@@ -187,41 +187,39 @@
 				wsCat = new WebService;
 				var params:Array = new Array;
 				
-				if (txtCodSector.text != "" || txtSector.text != ""){
-					btnBuscar.setFocus();
+				btnBuscar.setFocus();
+				
+				dgSector.dataProvider = null;
+				du.initWsCat(wsCat);
+				du.sCursor();
+				
+				if(tipo == 2){
+					global.bloquear();
+					iniVar();
+				}
+				
+				du.ejecutaWsMethod(wsCat,function(evt:ResultEvent):void {		
+					_xmlSec = new XML(evt.result);
 					
-					dgSector.dataProvider = null;
-					du.initWsCat(wsCat);
-					du.sCursor();
+					du.closeWs(wsCat);
+					du.rCursor();
+					global.desbloquear();
 					
-					if(tipo == 2){
-						global.bloquear();
-						iniVar();
-					}
-					
-					du.ejecutaWsMethod(wsCat,function(evt:ResultEvent):void {		
-						_xmlSec = new XML(evt.result);
+					if (_xmlSec.elements().length() > 0){
+						dgSector.dataProvider = _xmlSec.Table;
 						
-						du.closeWs(wsCat);
-						du.rCursor();
-						global.desbloquear();
-						
-						if (_xmlSec.elements().length() > 0){
-							dgSector.dataProvider = _xmlSec.Table;
-							
-							if(accionSec == 2){
-								dgSector.validateNow();
-								dgSector.verticalScrollPosition = vScroll;
-								dgSector.selectedIndex = indSec;
-								this.accionSec = 0;
-							}
+						if(accionSec == 2){
+							dgSector.validateNow();
+							dgSector.verticalScrollPosition = vScroll;
+							dgSector.selectedIndex = indSec;
+							this.accionSec = 0;
 						}
-						seleccionarSector();
-					});
-					params[0] = txtCodSector.text;
-					params[1] = txtSector.text;
-					wsCat.getListado.send(52, params);
-				}	
+					}
+					seleccionarSector();
+				});
+				params[0] = txtCodSector.text;
+				params[1] = txtSector.text;
+				wsCat.getListado.send(52, params);
 			}
 
 			public function eliminarActividad():void{

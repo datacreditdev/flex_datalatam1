@@ -109,38 +109,37 @@
 			public function buscarReg(tipo:int):void{
 				var wsCat:WebService = new WebService;
 				var params:Array = new Array;
-				if (txtCodReg.text != "" || txtRegional.text != ""){
-					dgRegional.dataProvider = null;
-					du.initWsCat(wsCat);
-					du.sCursor();
+				
+				dgRegional.dataProvider = null;
+				du.initWsCat(wsCat);
+				du.sCursor();
+				
+				if(tipo == 1){
+					global.bloquear();
+				}
 					
-					if(tipo == 1){
-						global.bloquear();
-					}
+				du.ejecutaWsMethod(wsCat,function(evt:ResultEvent):void{
+					_xmlReg = new XML(evt.result);
+					
+					du.rCursor();
+					du.closeWs(wsCat);
+					global.desbloquear();
+					
+					if(_xmlReg.elements().length() > 0){
+						dgRegional.dataProvider = _xmlReg.Table;
 						
-					du.ejecutaWsMethod(wsCat,function(evt:ResultEvent):void{
-						_xmlReg = new XML(evt.result);
-						
-						du.rCursor();
-						du.closeWs(wsCat);
-						global.desbloquear();
-						
-						if(_xmlReg.elements().length() > 0){
-							dgRegional.dataProvider = _xmlReg.Table;
-							
-							if(accionReg == 2){
-								dgRegional.validateNow();
-								dgRegional.verticalScrollPosition = vScroll;
-								dgRegional.selectedIndex = indReg;
-								accionReg = 0;
-							}
+						if(accionReg == 2){
+							dgRegional.validateNow();
+							dgRegional.verticalScrollPosition = vScroll;
+							dgRegional.selectedIndex = indReg;
+							accionReg = 0;
 						}
-						seleccionaReg();
-					});
-					params[0] = txtCodReg.text;
-					params[1] = txtRegional.text;
-					wsCat.getListado.send(15, params);
-				}	
+					}
+					seleccionaReg();
+				});
+				params[0] = txtCodReg.text;
+				params[1] = txtRegional.text;
+				wsCat.getListado.send(15, params);	
 			}
 			
 			public function buscarListaCoord(tipo:int):void{

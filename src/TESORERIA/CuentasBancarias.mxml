@@ -185,41 +185,39 @@
 				var wsCat:WebService = new WebService;
 				var params:Array = new Array;
 				
-				if (txtCodIB.text != "" || txtIB.text != ""){
-					btnBuscar.setFocus();
-					dgIB.dataProvider = null;
+				btnBuscar.setFocus();
+				dgIB.dataProvider = null;
+				
+				du.initWsCat(wsCat);
+				du.sCursor();
+				
+				if(tipo == 2){
+					global.bloquear();
+					iniVar();
+				}
 					
-					du.initWsCat(wsCat);
-					du.sCursor();
+				du.ejecutaWsMethod(wsCat, function(event:ResultEvent):void{
+					_xmlIB = new XML(event.result);
 					
-					if(tipo == 2){
-						global.bloquear();
-						iniVar();
-					}
+					du.closeWs(wsCat);
+					du.rCursor();
+					global.desbloquear();
+					
+					if (_xmlIB.elements().length() > 0){
+						dgIB.dataProvider = _xmlIB.Table;
 						
-					du.ejecutaWsMethod(wsCat, function(event:ResultEvent):void{
-						_xmlIB = new XML(event.result);
-						
-						du.closeWs(wsCat);
-						du.rCursor();
-						global.desbloquear();
-						
-						if (_xmlIB.elements().length() > 0){
-							dgIB.dataProvider = _xmlIB.Table;
-							
-							if(accionIB == 2){
-								dgIB.validateNow();
-								dgIB.verticalScrollPosition = vScroll;
-								dgIB.selectedIndex = indIB;
-								accionIB = 0;
-							}
+						if(accionIB == 2){
+							dgIB.validateNow();
+							dgIB.verticalScrollPosition = vScroll;
+							dgIB.selectedIndex = indIB;
+							accionIB = 0;
 						}
-						seleccionarIB();
-					});
-					params[0] = txtCodIB.text;
-					params[1] = txtIB.text;
-					wsCat.getListado.send(24, params);
-				}	
+					}
+					seleccionarIB();
+				});
+				params[0] = txtCodIB.text;
+				params[1] = txtIB.text;
+				wsCat.getListado.send(24, params);
 			}
 
 			public function eliminarCB():void{
@@ -572,7 +570,7 @@
 				itemClick="seleccionarCB()" doubleClickEnabled="true" doubleClick="mostrarFormCB(2)"> 
 				<Data:columns>
 					<mx:DataGridColumn headerText="CODIGO" dataField="CODIGO" width="45"/>
-					<mx:DataGridColumn headerText="NUMERO" dataField="NUMERO" width="50"/>
+					<mx:DataGridColumn headerText="NUMERO" dataField="NUMERO" width="60"/>
 					<mx:DataGridColumn headerText="ALIAS" dataField="NOMBRE" width="120"/>
 					<mx:DataGridColumn headerText="TIPO" dataField="TIPOCUENTA" width="110"/>
 					<mx:DataGridColumn headerText="USO" dataField="TIPOMOV" width="70"/>

@@ -186,40 +186,38 @@
 				var wsCat:WebService = new WebService;
 				var params:Array = new Array;
 				
-				if (txtCodOF.text != "" || txtOF.text != ""){
-					btnBuscar.setFocus();
-					dgOF.dataProvider = null;
-					du.initWsCat(wsCat);
-					du.sCursor();
-					
-					if(tipo == 2){
-						global.bloquear();
-						iniVar();
-					}	
-						
-					du.ejecutaWsMethod(wsCat,function(event:ResultEvent):void{
-						_xmlOF = new XML(event.result);
-						
-						du.closeWs(wsCat);
-						du.rCursor();
-						global.desbloquear();
-						
-						if (_xmlOF.elements().length() > 0){
-							dgOF.dataProvider = _xmlOF.Table;
-							
-							if(accionOF == 2){
-								dgOF.validateNow();
-								dgOF.verticalScrollPosition = vScroll;
-								dgOF.selectedIndex = indOF;
-								this.accionOF = 0;
-							}
-						}
-						seleccionarOF();	
-					});
-					params[0] = txtCodOF.text;
-					params[1] = txtOF.text;
-					wsCat.getListado.send(55, params);
+				btnBuscar.setFocus();
+				dgOF.dataProvider = null;
+				du.initWsCat(wsCat);
+				du.sCursor();
+				
+				if(tipo == 2){
+					global.bloquear();
+					iniVar();
 				}	
+					
+				du.ejecutaWsMethod(wsCat,function(event:ResultEvent):void{
+					_xmlOF = new XML(event.result);
+					
+					du.closeWs(wsCat);
+					du.rCursor();
+					global.desbloquear();
+					
+					if (_xmlOF.elements().length() > 0){
+						dgOF.dataProvider = _xmlOF.Table;
+						
+						if(accionOF == 2){
+							dgOF.validateNow();
+							dgOF.verticalScrollPosition = vScroll;
+							dgOF.selectedIndex = indOF;
+							this.accionOF = 0;
+						}
+					}
+					seleccionarOF();	
+				});
+				params[0] = txtCodOF.text;
+				params[1] = txtOF.text;
+				wsCat.getListado.send(55, params);	
 			}
 
 			public function eliminarDisp():void{

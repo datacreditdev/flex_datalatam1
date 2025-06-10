@@ -89,39 +89,38 @@
 			public function buscarInst(tipo:int):void{
 				var wsCat:WebService = new WebService;
 				var params:Array = new Array;
-				if (txtCodInst.text != "" || txtInstrumento.text != ""){
-					btnBuscar.setFocus();
-					dgInstrumento.dataProvider = null;
-					du.initWsCat(wsCat);
-					du.sCursor();
-					
-					if(tipo == 2){
-						global.bloquear();
-						iniVar();
-					}	
-						
-					du.ejecutaWsMethod(wsCat,function(evt:ResultEvent):void{	
-						_xmlInst = new XML(evt.result);
-						
-						du.rCursor();
-						du.closeWs(wsCat);
-						global.desbloquear();
-						
-						if (_xmlInst.elements().length() > 0){
-							dgInstrumento.dataProvider = _xmlInst.Table;
-							
-							if(accionInst == 2){
-								dgInstrumento.validateNow();
-								dgInstrumento.verticalScrollPosition = vScroll;
-								dgInstrumento.selectedIndex = indInst;
-								this.accionInst = 0;
-							}
-						}
-					});
-					params[0] = txtCodInst.text;
-					params[1] = txtInstrumento.text;
-					wsCat.getListado.send(28, params);
+				
+				btnBuscar.setFocus();
+				dgInstrumento.dataProvider = null;
+				du.initWsCat(wsCat);
+				du.sCursor();
+				
+				if(tipo == 2){
+					global.bloquear();
+					iniVar();
 				}	
+					
+				du.ejecutaWsMethod(wsCat,function(evt:ResultEvent):void{	
+					_xmlInst = new XML(evt.result);
+					
+					du.rCursor();
+					du.closeWs(wsCat);
+					global.desbloquear();
+					
+					if (_xmlInst.elements().length() > 0){
+						dgInstrumento.dataProvider = _xmlInst.Table;
+						
+						if(accionInst == 2){
+							dgInstrumento.validateNow();
+							dgInstrumento.verticalScrollPosition = vScroll;
+							dgInstrumento.selectedIndex = indInst;
+							this.accionInst = 0;
+						}
+					}
+				});
+				params[0] = txtCodInst.text;
+				params[1] = txtInstrumento.text;
+				wsCat.getListado.send(28, params);	
 			}
 			
 			public function buscarListaTasa(tipo:int):void{
