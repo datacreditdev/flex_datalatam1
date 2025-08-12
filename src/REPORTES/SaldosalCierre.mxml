@@ -33,15 +33,15 @@
 			private function exportar():void{
 				var dgE:ExcelExportXls = new ExcelExportXls();
 				dgE.loadDGInExcel(dgReporte,null,titulo + " del " + fecha);		
-			}			
+			}
 			
 			private function formatearMontoGrid(item:Object, column:DataGridColumn):String{
 				var result:String;
                 result = global.formatearMoneda(item[column.dataField]);
                 return result;
-			}
+			}	
 						
-			private function generar(event:Event):void{
+			public function generar(event:Event):void{
 				if(comFiltroFecha.valida()){
 					fecha = comFiltroFecha.dtfFecha.text;
 					initConexion();
@@ -57,7 +57,7 @@
 						btnExportar.enabled = false;
 						lblTotal.text = "";
 						
-						var cont:Number = _xmlRep.elements().length() - 1;
+						var cont:Number = _xmlRep.elements().length();
 														
 						if(_xmlRep.elements().length() > 0){
 							dgReporte.dataProvider = _xmlRep.Table;
@@ -100,23 +100,25 @@
 	<Data:RowColorDataGrid id="dgReporte" sortableColumns="true" x="18.45" y="155" width="763.05" visible="true" height="176" horizontalScrollPolicy="on">
 		<Data:columns>
 			<mx:DataGridColumn headerText="REGION" dataField="REGION" width="120"/>
-			<mx:DataGridColumn headerText="SUCURSAL" dataField="COD_SUCURSAL"/>
+			<!--<mx:DataGridColumn headerText="SUCURSAL" dataField="COD_SUCURSAL"/>-->
 			<mx:DataGridColumn headerText="NOMBRE SUCURSAL" dataField="NOM_SUCURSAL" width="140"/>
-			<mx:DataGridColumn headerText="ASESOR" dataField="COD_ASESOR"/>
-			<mx:DataGridColumn headerText="NOMBRE ASESOR" dataField="NOM_ASESOR" width="200"/>
+			<!--<mx:DataGridColumn headerText="ASESOR" dataField="COD_ASESOR"/>-->
+			<mx:DataGridColumn headerText="NOMBRE ASESOR" dataField="NOM_ASESOR" width="250"/>
 			<mx:DataGridColumn headerText="CODIGO" dataField="COD_GPO"/>
-			<mx:DataGridColumn headerText="NOMBRE" dataField="NOM_GPO" width="200"/>
+			<mx:DataGridColumn headerText="NOMBRE" dataField="NOM_GPO" width="250"/>
 			<mx:DataGridColumn headerText="CICLO" dataField="CICLO" width="50"/>
+			<mx:DataGridColumn headerText="NATURALEZA" dataField="NATURALEZA" width="100"/>
 			<mx:DataGridColumn headerText="INICIO" dataField="FINICIO"/>
 			<mx:DataGridColumn headerText="FIN" dataField="FFIN"/>
 			<mx:DataGridColumn headerText="FECHA LIQUIDA" dataField="FLIQUIDA" width="110"/>
 			<mx:DataGridColumn headerText="MONTO ENTREGADO" dataField="MONTO_ENTREGADO" width="130" labelFunction="formatearMontoGrid"/>
 			<mx:DataGridColumn headerText="TASA" dataField="TASA"/>
 			<mx:DataGridColumn headerText="PLAZO" dataField="PLAZO"/>
-			<mx:DataGridColumn headerText="PERIODO" dataField="PERIODO"/>
+			<!--<mx:DataGridColumn headerText="PERIODO" dataField="PERIODO"/>-->
+			<mx:DataGridColumn headerText="MONEDA" dataField="MONEDA" width="70"/>
 			<mx:DataGridColumn headerText="SALDO CAPITAL" dataField="SDOCAPITAL" width="120" labelFunction="formatearMontoGrid"/>
 			<mx:DataGridColumn headerText="SALDO INTERES" dataField="SDOINTERES" width="120" labelFunction="formatearMontoGrid"/>
-			<mx:DataGridColumn headerText="SALDO MORATORIOS" dataField="SDORECARGOS" width="120" labelFunction="formatearMontoGrid"/>
+			<mx:DataGridColumn headerText="SALDO MORATORIOS" dataField="SDORECARGOS" width="140" labelFunction="formatearMontoGrid"/>
 			<mx:DataGridColumn headerText="SALDO TOTAL" dataField="SDOTOTAL" width="130" labelFunction="formatearMontoGrid"/>
 			<mx:DataGridColumn headerText="DIAS MORA" dataField="DIAS_MORA"/>
 			<mx:DataGridColumn headerText="MORA CAPITAL" dataField="MORACAP" width="120" labelFunction="formatearMontoGrid"/>
