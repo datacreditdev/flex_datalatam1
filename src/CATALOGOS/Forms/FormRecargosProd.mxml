@@ -17,17 +17,16 @@
 			import mx.effects.*;
 			import mx.events.EffectEvent;
 			import mx.managers.PopUpManager;
-			import mx.rpc.soap.WebService;
 			import mx.rpc.events.ResultEvent;
+			import mx.rpc.soap.WebService;
 			
 			public var datos:DatosProd = new DatosProd();
 			
-			private var global:Globales;	
-			private var du:Utils;
-			public var wsMS:WebService;	
 			public var tipoAccion:int;
+			private var du:Utils;
+			private var global:Globales;
 			
-			public function cambiaContTasa():void{
+			private function cambiaContTasa():void{
 				tasaFija.enabled = false;
 				factorTasa.enabled = false;
 				cnvAplicaDesde.enabled = false;
@@ -71,8 +70,8 @@
 			}
 			
 			public function init(info:DatosProd, tipoAccion:int):void{
-				global = new Globales();
 				du = new Utils();
+				global = new Globales();
 				this.tipoAccion = tipoAccion;
 				
 				if (info != null){
@@ -103,12 +102,6 @@
 					else if(info.fijaRec == "N")
 						chkRec.selected = false;																			
 				}		
-			}	
-			
-			public function initConexion():void{				
-				wsMS = new WebService();			
-				wsMS.wsdl = Application.application.wsStr.wsdlServ.toString();
-				wsMS.loadWSDL();
 			}	
 				
 		]]>

@@ -1,6 +1,7 @@
 package Data
 {
-	import flash.events.Event;
+	import flash.events.*;
+	
 	import mx.collections.ArrayCollection;
 	import mx.controls.Alert;
 	import mx.controls.DateField;
@@ -24,7 +25,7 @@ package Data
 		public var iQuest:Class; 
 		
 		public var idEmpresa:String;
-		public var meses:Array = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+		public var meses:Array = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'] ;
 		public var dias:Array = ['D','L','M','M','J','V','S']; 
 		
 		public var urlServ:String;
@@ -229,21 +230,21 @@ package Data
          	return yyyy + SEPARATOR + mm + SEPARATOR + dd;
      	}
      	
-     	public function formatearDecimal(numero:String):String{
+     	public function formatearDecimal(numero:String, precision:int = 2):String{
 			var formato:NumberFormatter = new NumberFormatter();
 			formato.decimalSeparatorFrom = ".";
 			formato.decimalSeparatorTo = ".";
-			formato.precision = "2";
+			formato.precision = precision;
 			formato.useThousandsSeparator = true;
 			formato.useNegativeSign = true;
 			return formato.format(Number(numero));
 		}
-		
-		public function formatearDecimalSinSep(numero:String):String{
+     	
+     	public function formatearDecimalSinSep(numero:String, precision:int = 2):String{
      		var formato:NumberFormatter = new NumberFormatter();
 			formato.decimalSeparatorFrom = ".";
 			formato.decimalSeparatorTo = ".";
-			formato.precision = "2";
+			formato.precision = precision;
 			formato.useThousandsSeparator = false;
 			return formato.format(Number(numero));	
      	}
@@ -271,23 +272,27 @@ package Data
 		public function formatearMonto(event:Event):void{
 			if(validarMonto(event)){
 				var monto:String = TextInput(event.currentTarget).text;
-				monto = formatearNumerico(monto);
-				TextInput(event.currentTarget).text = formatearDecimal(monto);
+				TextInput(event.currentTarget).text = formatearDecimal(formatearNumerico(monto));
 			}
 			else
 				TextInput(event.currentTarget).text = "";	
 		}
-		
+	
 		public function formatearNumerico(numero:String):String{
 			var formato:CurrencyFormatter = new CurrencyFormatter();
 			formato.currencySymbol = "";
 			formato.useThousandsSeparator = false;
 			numero = formato.format(numero);
-			//var myPattern:RegExp = /$/g;
-			//numero = numero.replace(myPattern,'');
-			//myPattern = /,/g;
-			//numero = numero.replace(myPattern,'');
 			return numero;			
+		}
+		
+		public function formatearTasa(event:Event, precision:int):void{
+			if(validarDecimal(event, precision)){
+				var tasa:String = TextInput(event.currentTarget).text;
+				TextInput(event.currentTarget).text = formatearDecimal(formatearNumerico(tasa), 6);
+			}
+			else
+				TextInput(event.currentTarget).text = "";	
 		}
     	
 		public function insertarCaracter(cadena:String, caracter:String, cant:int, dir:int):String{
@@ -349,7 +354,7 @@ package Data
  	 	public function obtenerUsuario():String{
  	 		return Application.application.U_ID;
  	 	}
-
+ 	 	
 		public function reemplazarCaracteres(cadena:String):String{
 			var myPattern:RegExp = /á/g;
 			cadena = cadena.replace(myPattern, "a");
@@ -405,6 +410,25 @@ package Data
 				return fin;
 			}
 			return inicial;
+		}
+		
+		private function validarDecimal(event:Event, precision:int):Boolean{
+			var numVal:NumberValidator = new NumberValidator;
+			var vResult:ValidationResultEvent;
+			
+			numVal.property = "text";
+			numVal.precision = precision;
+			numVal.allowNegative = true;
+			numVal.decimalSeparator = ".";
+			numVal.thousandsSeparator = ",";
+			numVal.domain = "real";
+			numVal.required = false;
+			numVal.source = TextInput(event.currentTarget);
+			vResult = numVal.validate();
+			
+			if (vResult.type != ValidationResultEvent.VALID)
+				return false;
+            return true;
 		}
 		
 		private function validarMonto(event:Event):Boolean{

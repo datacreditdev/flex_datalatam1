@@ -279,7 +279,8 @@
 			
 			public function cargaCiclo():void{
 				var wsMS:WebService = new WebService();
-				wsMS = du.initWsMS(wsMS);
+				
+				du.initWsMS(wsMS);
 				du.sCursor();
 					
 				du.ejecutaWsMethod(wsMS,function(evt:ResultEvent):void {											
@@ -421,8 +422,8 @@
 			}
 			
 			public function enviarHorario():void{
-				global = new Globales();
 				info = new DatosSolic();
+				global = new Globales();
 				
 				formCalendarioSolic.enviarDatosSolic(info);
 				validaHorario();

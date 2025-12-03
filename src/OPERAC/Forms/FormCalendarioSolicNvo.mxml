@@ -24,7 +24,6 @@
 			
 			public var datos:DatosSolic = new DatosSolic();
 			
-			public var wsMS:WebService;
 			public var tipoAccion:int;
 			public var estatus:String;
 			public var dia:String;
@@ -77,6 +76,7 @@
 			}
 			
 			public function cargaParamsProd(_xmlParam:XML):void{
+				txtDiasGracia.text = "0";
 				periodicidad.selectedValue = _xmlParam.Table[0].PERIODICIDAD;
 				txtMultiplos.text = _xmlParam.Table[0].MULTPER;
 				txtPagoCapital.text = _xmlParam.Table[0].PERIGRCAP;
@@ -116,8 +116,8 @@
 				
 				this.tipoAccion = tipoAccion;
 				this.estatus = estatus;
-				global = new Globales();
 				du = new Utils();
+				global = new Globales();
 				
 				var diasFecEnt:int;
 				var fec:Date = global.obtenerFechaSistema();
@@ -153,12 +153,6 @@
 				});
 				wsCat.getCatalogoGral.send(13);
 			}
-			
-			public function initConexion():void{				
-				wsMS = new WebService();			
-				wsMS.wsdl = Application.application.wsStr.wsdlServ.toString();
-				wsMS.loadWSDL();
-			}		
 	]]>
 	</mx:Script>
 	<mx:Canvas id="cnvPeriodicidad" x="125.5" y="29" width="190" height="68" styleName="canvasMod">

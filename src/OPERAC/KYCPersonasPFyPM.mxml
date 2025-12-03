@@ -37,7 +37,6 @@
 			private var global:Globales;
 			private var permiso:Permisos;
 			public var titulo:String;
-			public var wsMS:WebService;	
 			
 			//variables que especifican el indice del elemento 
 			//seleccionado al realizar la modificacion del registro
@@ -75,57 +74,48 @@
 				var wsCat:WebService = new WebService;
 				var params:Array = new Array;
 				
-				if (txtCodPers.text != "" || txtPaterno.text != "" || txtMaterno.text != ""){
-					btnBuscar.setFocus();
-					dgPers.dataProvider = null;
+				btnBuscar.setFocus();
+				dgPers.dataProvider = null;
+				
+				du.initWsCat(wsCat);
+				du.sCursor();
+				global.bloquear();
+				
+				du.ejecutaWsMethod(wsCat,function(evt:ResultEvent):void {											
+					_xmlPers = new XML(evt.result);
 					
-					du.initWsCat(wsCat);
-					du.sCursor();
-					global.bloquear();
+					du.rCursor();
+					du.closeWs(wsCat);
+					global.desbloquear();
 					
-					du.ejecutaWsMethod(wsCat,function(evt:ResultEvent):void {											
-						_xmlPers = new XML(evt.result);
-						
-						du.rCursor();
-						du.closeWs(wsCat);
-						global.desbloquear();
-						
-						if (_xmlPers.elements().length() > 0){
-							dgPers.dataProvider = _xmlPers.Table;
-						}
-						seleccionaPers(); 	
-					});
-					params[0] = global.obtenerUsuario();
-					params[1] = txtCodPers.text;
-					params[2] = txtPaterno.text;
-					params[3] = txtMaterno.text;
-					wsCat.getListado.send(47, params);
-				}
+					if (_xmlPers.elements().length() > 0){
+						dgPers.dataProvider = _xmlPers.Table;
+					}
+					seleccionaPers(); 	
+				});
+				params[0] = global.obtenerUsuario();
+				params[1] = txtCodPers.text;
+				params[2] = txtPaterno.text;
+				params[3] = txtMaterno.text;
+				wsCat.getListado.send(47, params);
 			}
 
 			public function iniVar():void{
 				this.indPers = -1;
-				this.vScroll = -1;
+				this.vScroll = undefined;
 			}
 			
 			public function initApp():void{
-				wsMS = new WebService();
+				du = new Utils();
 				global = new Globales();
 				permiso = new Permisos();
 				titulo = "Mantenimiento de Acreditado";
-				du = new Utils();
 				alta = false;
 				borrado = false;
 				consulta = false;
 				edicion = false;
 				permisos();
-			}
-			
-			public function initConexion():void{				
-				wsMS = new WebService();			
-				wsMS.wsdl = Application.application.wsStr.wsdlServ.toString();
-				wsMS.loadWSDL();
-			}			
+			}		
 			
 			public function limpiarContPers():void{
 				txtCodPers.text = "";
@@ -168,10 +158,11 @@
 			public function permisos():void{
 				var mod_id:String = global.obtenerModulo();
 				var perfil_id:String = global.obtenerCadPerfil();
+				var wsMS:WebService = new WebService;
 				var Params:Array;
 				var cont:int;
 
-				wsMS = du.initWs(wsMS);
+				du.initWs(wsMS);
 				du.sCursor();
 					
 				du.ejecutaWsMethod(wsMS,function(evt:ResultEvent):void {											

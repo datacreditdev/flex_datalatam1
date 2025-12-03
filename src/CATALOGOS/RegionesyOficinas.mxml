@@ -219,7 +219,7 @@
 			}
 			
 			public function manejadorEliminarCoord(e:CloseEvent):void{
-				if(e.detail==Alert.YES){
+				if(e.detail == Alert.YES){
 					var codReg:String = dgRegional.selectedItem.CODIGO;
 					var codCoord:String = dgCoord.selectedItem.CODIGO;  
 			    	initConexion();
@@ -232,7 +232,7 @@
 			}
 			
 			public function manejadorEliminarReg(e:CloseEvent):void{
-				if(e.detail==Alert.YES){
+				if(e.detail == Alert.YES){
 					var codReg:String = dgRegional.selectedItem.CODIGO;
 			    	initConexion();
 			    	du.sCursor();

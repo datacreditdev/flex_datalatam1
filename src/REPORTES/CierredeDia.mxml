@@ -11,22 +11,21 @@
 			import Data.Globales;
 			import Data.Utils;
 			import mx.collections.ArrayCollection;
+			import mx.containers.TitleWindow;
 			import mx.controls.Alert;
 			import mx.controls.DataGrid;
 			import mx.core.Application;
-			import mx.containers.TitleWindow;	
 			import mx.effects.easing.Elastic;
 			import mx.formatters.NumberFormatter;	
 			import mx.managers.PopUpManager;
-			import mx.rpc.events.ResultEvent;
 			import mx.rpc.events.FaultEvent;
+			import mx.rpc.events.ResultEvent;
 			import mx.rpc.soap.WebService;
 			import mx.utils.ObjectUtil;
 			import mx.validators.Validator;
 		
 			private var _xmlRep:XML =  new XML();
 			
-			public var wsRep:WebService;
 			public var titulo:String;
 			public var fecha:String;
 			private var du:Utils;
@@ -45,9 +44,10 @@
 						
 			public function generar(event:Event):void{
 				if(comFiltroFecha.valida()){
+					var wsRep:WebService = new WebService;
 					fecha = comFiltroFecha.dtfFecha.text;
 					
-					initConexion();
+					du.initWsRep(wsRep);
 					du.sCursor();
 							
 					du.ejecutaWsMethod(wsRep,function(evt:ResultEvent):void {											
@@ -85,13 +85,7 @@
 				comFiltroFecha.addEventListener("limpiar",limpiar);
 			}		
 			
-			public function initConexion():void{				
-				wsRep = new WebService();			
-				wsRep.wsdl = Application.application.wsStr.wsdlRep.toString();
-				wsRep.loadWSDL();
-			}	
-			
-			public function limpiar(event:Event):void{
+			private function limpiar(event:Event):void{
 				dgReporte.dataProvider = null;
 				lblTotal.text = "";
 				btnExportar.enabled = false;
@@ -103,8 +97,8 @@
 	<Data:RowColorDataGrid id="dgReporte" sortableColumns="true" x="18.45" y="155" width="740.05" 
 		visible="true" height="186" horizontalScrollPolicy="auto" verticalScrollPolicy="auto">
 		<Data:columns>
-			<mx:DataGridColumn headerText="CODIGO" dataField="CDGCLNS" width="80"/>
-			<mx:DataGridColumn headerText="NOMBRE" dataField="NOMBRE" width="180"/>
+			<mx:DataGridColumn headerText="CODIGO" dataField="CDGCLNS" width="70"/>
+			<mx:DataGridColumn headerText="NOMBRE" dataField="NOMBRE" width="200"/>
 			<mx:DataGridColumn headerText="CICLO" dataField="CICLO" width="60"/>
 			<mx:DataGridColumn headerText="SALDO CAPITAL" dataField="SDO_CAPITAL" width="110" labelFunction="formatearMontoGrid"/>
 			<mx:DataGridColumn headerText="SALDO INTERES" dataField="SDO_INTERES" width="110" labelFunction="formatearMontoGrid"/>
@@ -117,10 +111,8 @@
 			<mx:DataGridColumn headerText="% MORA" dataField="PORCENT_MORA" width="80"/>
 			<mx:DataGridColumn headerText="NUM CLIENTES" dataField="NO_CLIENTES" width="100"/>
 			<mx:DataGridColumn headerText="FECHA CALCULO" dataField="FFECHA_CALC" width="120"/>
-			<mx:DataGridColumn headerText="SUCURSAL" dataField="COD_SUCURSAL" width="80"/>
-			<mx:DataGridColumn headerText="NOMBRE SUCURSAL" dataField="NOM_SUCURSAL" width="150"/>
-			<mx:DataGridColumn headerText="ASESOR" dataField="COD_ASESOR" width="80"/>
-			<mx:DataGridColumn headerText="NOMBRE ASESOR" dataField="NOM_ASESOR" width="180"/>
+			<mx:DataGridColumn headerText="OFICINA" dataField="NOM_SUCURSAL" width="150"/>
+			<mx:DataGridColumn headerText="ASESOR" dataField="NOM_ASESOR" width="200"/>
 			<mx:DataGridColumn headerText="PAGOS COMPROMETIDOS" dataField="PAGOS_COMP" width="170" labelFunction="formatearMontoGrid"/>
 			<mx:DataGridColumn headerText="PAGOS REALIZADOS" dataField="PAGOS_REAL" width="140" labelFunction="formatearMontoGrid"/>
 			<mx:DataGridColumn headerText="TIPO CARTERA" dataField="TIPO_CARTERA" width="100"/>

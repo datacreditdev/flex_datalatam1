@@ -351,16 +351,16 @@
 		horizontalScrollPolicy="on">
 		<mx:columns>
 			<mx:DataGridColumn headerText="TIPO PRODUCTO" dataField="TIPOPROD"/>
-			<mx:DataGridColumn headerText="COD_REGIONAL" dataField="COD_REGIONAL"/>
+			<!--<mx:DataGridColumn headerText="COD_REGIONAL" dataField="COD_REGIONAL"/>-->
 			<mx:DataGridColumn headerText="REGIONAL" dataField="REGIONAL"/>
-			<mx:DataGridColumn headerText="COD_SUCURSAL" dataField="COD_SUCURSAL"/>
-			<mx:DataGridColumn headerText="SUCURSAL" dataField="SUCURSAL"/>
-			<mx:DataGridColumn headerText="COD_COORDINADOR" dataField="COD_COORD"/>
+			<!--<mx:DataGridColumn headerText="COD_SUCURSAL" dataField="COD_SUCURSAL"/>-->
+			<mx:DataGridColumn headerText="OFICINA" dataField="SUCURSAL"/>
+			<!--<mx:DataGridColumn headerText="COD_COORDINADOR" dataField="COD_COORD"/>
 			<mx:DataGridColumn headerText="COORDINADOR" dataField="COORDINADOR"/>
-			<mx:DataGridColumn headerText="COD_ASESOR" dataField="COD_ASESOR"/>
+			<mx:DataGridColumn headerText="COD_ASESOR" dataField="COD_ASESOR"/>-->
 			<mx:DataGridColumn headerText="ASESOR" dataField="OF_CREDITO"/>
 			<mx:DataGridColumn headerText="CODIGO" dataField="COD_GRUPO"/>
-			<mx:DataGridColumn headerText="EQUIVALENCIA" dataField="EQUI"/>
+			<!--<mx:DataGridColumn headerText="EQUIVALENCIA" dataField="EQUI"/>-->
 			<mx:DataGridColumn headerText="NOMBRE" dataField="GRUPO"/>
 			<mx:DataGridColumn headerText="CICLO" dataField="CICLO"/>
 			<mx:DataGridColumn headerText="INICIO" dataField="INICIO"/>
@@ -380,20 +380,20 @@
 			<mx:DataGridColumn headerText="SALDO_GARANTIA" dataField="SALDO_GL" labelFunction="formatearMontoGrid"/>
 			<mx:DataGridColumn headerText="INTEGRANTES" dataField="NUM_INTEG"/>
 			<mx:DataGridColumn headerText="TIPO CARTERA" dataField="TIPO_CART"/>
-			<mx:DataGridColumn headerText="CODIGO DESPACHO" dataField="CODIGO_DESPACHO"/>
-			<mx:DataGridColumn headerText="NOMBRE DESPACHO" dataField="NOMBRE_DESPACHO"/>
+			<!--<mx:DataGridColumn headerText="CODIGO DESPACHO" dataField="CODIGO_DESPACHO"/>-->
+			<mx:DataGridColumn headerText="DESPACHO" dataField="NOMBRE_DESPACHO"/>
 		</mx:columns>
 	</mx:DataGrid>
 	<mx:DataGrid id="dgRepBandas" dataProvider="{_xmlRep.dtBandas}" x="310" y="22" width="548" visible="false" 
 		horizontalScrollPolicy="on">
 		<mx:columns>
-			<mx:DataGridColumn headerText="COD_REGIONAL" dataField="COD_REGIONAL"/>
+			<!--<mx:DataGridColumn headerText="COD_REGIONAL" dataField="COD_REGIONAL"/>-->
 			<mx:DataGridColumn headerText="REGIONAL" dataField="REGIONAL"/>
-			<mx:DataGridColumn headerText="COD_SUCURSAL" dataField="COD_SUCURSAL"/>
-			<mx:DataGridColumn headerText="SUCURSAL" dataField="SUCURSAL"/>
-			<mx:DataGridColumn headerText="COD_COORDINADOR" dataField="COD_COORD"/>
+			<!--<mx:DataGridColumn headerText="COD_SUCURSAL" dataField="COD_SUCURSAL"/>-->
+			<mx:DataGridColumn headerText="OFICINA" dataField="SUCURSAL"/>
+			<!--<mx:DataGridColumn headerText="COD_COORDINADOR" dataField="COD_COORD"/>
 			<mx:DataGridColumn headerText="COORDINADOR" dataField="COORDINADOR"/>
-			<mx:DataGridColumn headerText="COD_ASESOR" dataField="COD_ASESOR"/>
+			<mx:DataGridColumn headerText="COD_ASESOR" dataField="COD_ASESOR"/>-->
 			<mx:DataGridColumn headerText="ASESOR" dataField="OF_CREDITO"/>
 			<mx:DataGridColumn headerText="COD_GRUPO" dataField="COD_GRUPO"/>
 			<mx:DataGridColumn headerText="NOMBRE_GRUPO" dataField="GRUPO"/>

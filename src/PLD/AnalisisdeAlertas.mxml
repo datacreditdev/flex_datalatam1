@@ -78,6 +78,7 @@
 			else
 				du.mostrarMensaje("Debe seleccionar el estatus de la Alerta.",titulo,4,null,null,global.iAlert);	
 		}
+		
 		private function formateaEstatus():void{
 			var oItem:Object;
 			var item:Array = new Array;
@@ -185,8 +186,8 @@
 				<mx:DataGridColumn headerText="ESTATUS" dataField="DESCESTATUS" width="80"/>
 				<mx:DataGridColumn headerText="ACREDITADO" dataField="CDGCL" width="90"/>
 				<mx:DataGridColumn headerText="NOMBRE ACREDITADO" dataField="NOMCL" width="200"/>
-				<mx:DataGridColumn headerText="FUNCIONARIO" dataField="COD_ASESOR" width="100"/>
-				<mx:DataGridColumn headerText="NOMBRE FUNCIONARIO" dataField="NOM_ASESOR" width="200"/>
+				<!--<mx:DataGridColumn headerText="FUNCIONARIO" dataField="COD_ASESOR" width="100"/>-->
+				<mx:DataGridColumn headerText="FUNCIONARIO" dataField="NOM_ASESOR" width="200"/>
 				<mx:DataGridColumn headerText="REPORTADO" dataField="REP" textAlign="center" rendererIsEditor="true" width="90" editorDataField="selected">
 					<mx:itemRenderer>
 						<mx:Component>
@@ -201,8 +202,8 @@
 						</mx:Component>
 					</mx:itemRenderer>
 				</mx:DataGridColumn>
-				<mx:DataGridColumn headerText="USUARIO" dataField="REGISTROPE" width="80"/>
-				<mx:DataGridColumn headerText="NOMBRE USUARIO" dataField="NOMREGPE" width="150"/>
+				<!--<mx:DataGridColumn headerText="USUARIO" dataField="REGISTROPE" width="80"/>-->
+				<mx:DataGridColumn headerText="USUARIO" dataField="NOMREGPE" width="150"/>
 			</Data:columns>
 		</Data:RowColorDataGrid>
 		<mx:Label id="lblTotal" x="20.95" y="429" width="470.05" fontWeight="bold" fontStyle="italic" fontSize="12"/>

@@ -33,7 +33,7 @@
 			public var grupo:String;
 			public var acred:String;
 			public var titulo:String;
-			public var du:Utils;
+			private var du:Utils;
 			private var global:Globales;
 			private var permiso:Permisos;
 			
@@ -74,7 +74,7 @@
 			}
 			
 			public function consultaBuro():void{
-				wsMS = du.initWsMS(wsMS);
+				du.initWsMS(wsMS);
 				du.sCursor();
 				
 				global.bloquear();

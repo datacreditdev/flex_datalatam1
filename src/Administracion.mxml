@@ -58,38 +58,65 @@
 				</mx:LinkButton>
 			</mx:AddChild>
 			<mx:AddChild relativeTo="{canvas2}" position="lastChild">
-				<mx:Image id="imgSup" x="10" y="3" source="assets/logoMini.png" scaleContent="true" width="50" height="42"/>	
+				<mx:Image id="imgSup" x="10" y="3" source="assets/logoMini.png" scaleContent="true" width="50" height="42"/>
+				<!--<mx:Image id="imgSup" x="10" y="2" source="assets/logoMiniID.png" scaleContent="true" width="48" height="43"/>-->
 			</mx:AddChild>
 			<mx:SetProperty target="{imgSup}" name="alpha" value="1.0"/>
 		</mx:State>
 		<mx:State name="Actualiza">
 			<mx:SetProperty target="{lblUsuario}" name="text" value="Escriba su contraseña anterior:"/>
-			<mx:SetProperty target="{lblPass}" name="text" value="Escriba su nueva contraseña:"/>
+			<mx:SetProperty target="{lblUsuario}" name="x" value="215.75"/>
 			<mx:SetProperty target="{lblUsuario}" name="y" value="326"/>
+			<mx:SetProperty target="{lblPass}" name="text" value="Escriba su nueva contraseña:"/>
+			<mx:SetProperty target="{lblPass}" name="x" value="223.25"/>
 			<mx:SetProperty target="{lblPass}" name="y" value="383"/>
 			<mx:AddChild relativeTo="{cnvLogin}" position="lastChild">
-				<mx:TextInput id="txtPwdAnt" x="400.75" y="326" displayAsPassword="true" keyDown="keyListener(event)" />
+				<mx:TextInput id="txtAntPass" x="400.75" y="326" displayAsPassword="true" keyDown="keyListener(event)" />
 			</mx:AddChild>
 			<mx:AddChild relativeTo="{cnvLogin}" position="lastChild">
-				<mx:TextInput id="txtPwdNuevo" x="399.25" y="383" displayAsPassword="true" keyDown="keyListener(event)" restrict="A-Z;a-z;0-9;" width="160"/>
+				<mx:TextInput id="txtNuevoPass" x="399.25" y="383" displayAsPassword="true" keyDown="keyListener(event)" restrict="A-Z;a-z;0-9;" width="160"/>
 			</mx:AddChild>
 			<mx:AddChild relativeTo="{cnvLogin}" position="lastChild">
-				<mx:TextInput id="txtConfPwd" x="399.25" y="413" width="160" displayAsPassword="true" keyDown="keyListener(event)" restrict="A-Z;a-z;0-9;"/>
+				<mx:TextInput id="txtConfPass" x="399.25" y="413" width="160" displayAsPassword="true" keyDown="keyListener(event)" restrict="A-Z;a-z;0-9;"/>
 			</mx:AddChild>
 			<mx:AddChild relativeTo="{cnvLogin}" position="lastChild">
 				<mx:Button x="328.25" y="455" label="Modificar" id="btnModifica" width="120" click="actualizaPwd()"/>
 			</mx:AddChild>
-			<mx:SetProperty target="{lblPass}" name="x" value="223.25"/>
-			<mx:SetProperty target="{lblUsuario}" name="x" value="215.75"/>
-			<mx:RemoveChild target="{txtUsr}"/>
-			<mx:RemoveChild target="{txtPwd}"/>
-			<mx:RemoveChild target="{btnLogin}"/>
-			<mx:AddChild relativeTo="{txtConfPwd}" position="before">
-				<mx:Label id="lblPass0" x="214.25" y="413" text="Confirme su nueva contraseña:" fontFamily="Arial" fontSize="12" textAlign="center"/>
+			<mx:AddChild relativeTo="{txtConfPass}" position="before">
+				<mx:Label id="lblConfPass" x="214.25" y="413" text="Confirme su nueva contraseña:" fontFamily="Arial" fontSize="12" textAlign="center"/>
 			</mx:AddChild>
+			<mx:RemoveChild target="{txtUsr}"/>
+			<mx:RemoveChild target="{txtPass}"/>
+			<mx:RemoveChild target="{btnLogin}"/>
 			<mx:SetProperty target="{cnvLogin}" name="height" value="490"/>
 			<mx:SetStyle target="{cnvLogin}" name="verticalCenter" value="-21"/>
 		</mx:State>
+		<!--<mx:State name="Actualiza">
+			<mx:SetProperty target="{lblUsuario}" name="text" value="Escriba su contraseña anterior:"/>
+			<mx:SetProperty target="{lblUsuario}" name="x" value="215.75"/>
+			<mx:SetProperty target="{lblUsuario}" name="y" value="368"/>
+			<mx:SetProperty target="{lblPass}" name="text" value="Escriba su nueva contraseña:"/>
+			<mx:SetProperty target="{lblPass}" name="x" value="223.25"/>
+			<mx:SetProperty target="{lblPass}" name="y" value="426"/>
+			<mx:AddChild relativeTo="{cnvLogin}" position="lastChild">
+				<mx:TextInput id="txtAntPass" x="400.75" y="369" displayAsPassword="true" keyDown="keyListener(event)"/>
+			</mx:AddChild>
+			<mx:AddChild relativeTo="{cnvLogin}" position="lastChild">
+				<mx:TextInput id="txtNuevoPass" x="399.25" y="426" displayAsPassword="true" keyDown="keyListener(event)" restrict="A-Z;a-z;0-9;" width="160"/>
+			</mx:AddChild>
+			<mx:AddChild relativeTo="{cnvLogin}" position="lastChild">
+				<mx:TextInput id="txtConfPass" x="399.25" y="456" width="160" displayAsPassword="true" keyDown="keyListener(event)" restrict="A-Z;a-z;0-9;"/>
+			</mx:AddChild>
+			<mx:AddChild relativeTo="{cnvLogin}" position="lastChild">
+				<mx:Button x="328.25" y="498" label="Modificar" id="btnModifica" width="120" click="actualizaPwd()"/>
+			</mx:AddChild>
+			<mx:AddChild relativeTo="{txtConfPass}" position="before">
+				<mx:Label id="lblConfPass" x="214.25" y="456" text="Confirme su nueva contraseña:" fontFamily="Arial" fontSize="12" textAlign="center"/>
+			</mx:AddChild>
+			<mx:RemoveChild target="{txtUsr}"/>
+			<mx:RemoveChild target="{txtPass}"/>
+			<mx:RemoveChild target="{btnLogin}"/>
+		</mx:State>-->
 	</mx:states>
 	<mx:Style source="assets/css/vistaremix/vistaremix.css"/>
     <mx:HTTPService id="httpService"
@@ -103,14 +130,22 @@
 		</mx:VDividedBox>
 		<mx:VDividedBox width="100%" verticalGap="5" horizontalAlign="center" height="100%" id="vdividedbox1">
 			<mx:Canvas id="cnvMain" width="100%" height="100%">
-				<mx:Canvas id="cnvLogin"   width="775" height="462" horizontalCenter="0" verticalCenter="-35">
+				<mx:Canvas id="cnvLogin" width="775" height="462" horizontalCenter="0" verticalCenter="-35">
 					<mx:Button id="btnLogin" x="327.5" y="420" label="Entrar" width="120" click="loginUsuario()"/>
 					<mx:Label id="lblUsuario" x="293" y="330" text="Usuario:" fontFamily="Arial" fontSize="12" textAlign="center"/>
 					<mx:TextInput id="txtUsr" x="353" y="330" width="150" color="#000000" keyDown="keyListener(event)" fontSize="12"/>
 					<mx:Label id="lblPass" x="272" y="373" text="Contraseña:" fontFamily="Arial" fontSize="12"/>
-					<mx:TextInput id="txtPwd" x="353" y="373" width="150" color="#000000" displayAsPassword="true" keyDown="keyListener(event)" maxChars="12" fontSize="12"/>
+					<mx:TextInput id="txtPass" x="353" y="373" width="150" color="#000000" displayAsPassword="true" keyDown="keyListener(event)" maxChars="12" fontSize="12"/>
 					<mx:Image id="imgLogin" source="assets/logoLogin.png" x="101" y="7" visible="true" height="298" width="590" scaleContent="true"/>
 				</mx:Canvas>
+				<!--<mx:Canvas id="cnvLogin" width="775" height="570" horizontalCenter="0" verticalCenter="-49">
+					<mx:Button id="btnLogin" x="343.5" y="459" label="Entrar" width="120" click="loginUsuario()"/>
+					<mx:Label id="lblUsuario" x="293" y="369" text="Usuario:" fontFamily="Arial" fontSize="12" textAlign="center"/>
+					<mx:TextInput id="txtUsr" x="353" y="369" width="150" color="#000000" keyDown="keyListener(event)" fontSize="12"/>
+					<mx:Label id="lblPass" x="272" y="412" text="Contraseña:" fontFamily="Arial" fontSize="12"/>
+					<mx:TextInput id="txtPass" x="353" y="412" width="150" color="#000000" displayAsPassword="true" keyDown="keyListener(event)" maxChars="12" fontSize="12"/>
+					<mx:Image id="imgLogin" source="assets/logoLoginID.png" x="118.5" y="90" scaleContent="true" width="583" height="253" visible="true"/>
+				</mx:Canvas>-->
 			</mx:Canvas>
 		</mx:VDividedBox>
 	</mx:VBox>
@@ -124,7 +159,7 @@
 	</mx:transitions>
                       
    <mx:RegExpValidator id="vPass"
-            source="{txtPwdNuevo}"
+            source="{txtNuevoPass}"
             property="text"
             expression="(^[a-zA-Z].[a-zA-Z0-9]\{6,10\}$)"
             flags="i"
@@ -133,12 +168,10 @@
             
 	<mx:Script>
 		<![CDATA[
-		import Data.Modulo;
 		import CONTROL.pLoadingMsg;
 		import CONTROL.pLoading;
-		import PRINCIPAL.MainPrincipal;
-		import mx.events.IndexChangedEvent;
 		import Data.Globales;
+		import Data.Modulo;
 		import Data.Utils;
 		import flash.external.ExternalInterface;
 		import flash.utils.getDefinitionByName;
@@ -147,11 +180,12 @@
 		import mx.controls.DateField;
 		import mx.controls.List;
 		import mx.core.BitmapAsset;
+		import mx.core.ComponentDescriptor;
 		import mx.core.Container;
-		import mx.core.ComponentDescriptor;		
 		import mx.core.mx_internal;
-		import mx.events.FlexEvent;
 		import mx.events.CloseEvent;
+		import mx.events.FlexEvent;
+		import mx.events.IndexChangedEvent;
 		import mx.formatters.DateFormatter;
 		import mx.managers.CursorManager;		
 		import mx.managers.PopUpManager;
@@ -159,6 +193,7 @@
 		import mx.rpc.events.ResultEvent;
 		import mx.rpc.soap.WebService;
 		import mx.validators.Validator;
+		import PRINCIPAL.MainPrincipal;
 
 		public var wsStr:XML = new XML();
 		
@@ -218,12 +253,12 @@
 					var res:String = event.result.toString();
 					
 					if(res.substr(0,1) == "1"){
-						txtPwdAnt.text = "";
-						txtPwdNuevo.text = "";
-						txtConfPwd.text = "";
+						txtAntPass.text = "";
+						txtNuevoPass.text = "";
+						txtConfPass.text = "";
 						Application.application.currentState = null;
 						txtUsr.text = "";
-						txtPwd.text = "";
+						txtPass.text = "";
 						txtUsr.setFocus();
 						du.mostrarMensaje("Proceso finalizado exitosamente.","Mantenimiento de Usuario",4,null,null,global.iInfo);
 					}
@@ -235,8 +270,8 @@
 					});
 				Params = new Array();
 				Params[0] = U_ID;
-				Params[1] = txtPwdAnt.text;
-				Params[2] = txtPwdNuevo.text;
+				Params[1] = txtAntPass.text;
+				Params[2] = txtNuevoPass.text;
 				ws.ESLoginMethods.send(15,Params);
 			}
 		}
@@ -282,7 +317,7 @@
 				btnLogin.setFocus();									
 				return;
 			}
-			if (txtPwd.text == ''){
+			if (txtPass.text == ''){
 				du.mostrarMensaje("Se requiere el password.", tituloAcceso, 4, null, null, global.iError);
 				btnLogin.setFocus();
 				return;
@@ -324,7 +359,7 @@
 					if(_Ult_Acceso_Fecha < new Date(t.getFullYear(), t.getMonth(), t.getDate() - 30)){
 						desbloquear();
 						Application.application.currentState = "Actualiza";
-						txtPwdAnt.setFocus();
+						txtAntPass.setFocus();
 						var ingreso:String = _Ult_Acceso_Fecha != null? "\n\nÚltimo acceso al sistema " + global.formatearFecha(_Ult_Acceso_Fecha)+ "." : "";
 						var est:String = "\n\nIntroduzca una contraseña de 8 a 12 caracteres, que como mínimo tenga una letra y un número. Dicha contraseña no debe iniciar con un valor numérico";
 						du.mostrarMensaje("Es necesario modificar la contraseña debido a que ha superado el periodo de vigencia." + ingreso + est, tituloUsuario, 4, null, null, global.iAlert);								
@@ -401,9 +436,9 @@
 				ws.ESLoginMethods.send(2,Params); 	
 			});
 			Params = new Array(2);
-			var objPwd:Object = txtPwd.text;
+			var objPass:Object = txtPass.text;
 			Params[0] = txtUsr.text;
-			Params[1] = objPwd.toString();		
+			Params[1] = objPass.toString();		
 			//Método para Login	
 			ws.ESLoginMethods.send(1,Params); 								
 		}
@@ -551,23 +586,23 @@
 		}
 		
 		private function validaMod():Boolean{
-			if(txtPwdAnt.text == ""){
+			if(txtAntPass.text == ""){
 				du.mostrarMensaje("Debe capturar la contraseña anterior.", tituloUsuario, 4, null, null, global.iAlert);
 				return false;
 			}
-			if(txtPwdNuevo.text == ""){
+			if(txtNuevoPass.text == ""){
 				du.mostrarMensaje("Debe capturar la nueva contraseña.", tituloUsuario, 4, null, null, global.iAlert);
 				return false;
 			}
-			if(txtConfPwd.text == ""){
+			if(txtConfPass.text == ""){
 				du.mostrarMensaje("Debe capturar la confirmación de contraseña.", tituloUsuario, 4, null, null, global.iAlert);
 				return false;
 			}
-			if(txtPwdNuevo.text != txtConfPwd.text){
+			if(txtNuevoPass.text != txtConfPass.text){
 				du.mostrarMensaje("La nueva contraseña no coincide con su confirmación.", tituloUsuario, 4, null, null, global.iAlert);
 				return false;
 			}
-			if(txtPwdNuevo.text == txtPwdAnt.text){
+			if(txtNuevoPass.text == txtAntPass.text){
 				du.mostrarMensaje("Debe capturar una nueva contraseña diferente de la anterior.", tituloUsuario, 4, null, null, global.iAlert);
 				return false;
 			}

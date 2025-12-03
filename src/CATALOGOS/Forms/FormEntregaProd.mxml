@@ -22,10 +22,9 @@
 			
 			public var datos:DatosProd = new DatosProd();
 			
-			public var global:Globales;	
-			public var wsMS:WebService;	
 			public var tipoAccion:int;
-			public var du:Utils;
+			private var du:Utils;
+			private var global:Globales;
 			
 			public function enviarDatosProd(formData:DatosProd):void{
 				formData.formaEntre = entrega.selectedValue.toString();
@@ -40,8 +39,8 @@
 			}
 			
 			public function init(info:DatosProd, tipoAccion:int):void{
-				global = new Globales();
 				du = new Utils();
+				global = new Globales();
 				this.tipoAccion = tipoAccion;
 				
 				if (info != null){
@@ -54,14 +53,7 @@
 					else if(info.fijaEnt == "N")
 						chkEntrega.selected = false;																						
 				}		
-			}	
-			
-			public function initConexion():void{				
-				wsMS = new WebService();			
-				wsMS.wsdl = Application.application.wsStr.wsdlServ.toString();
-				wsMS.loadWSDL();
-			}	
-				
+			}		
 		]]>
 	</mx:Script>
 	

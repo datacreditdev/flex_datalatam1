@@ -10,10 +10,10 @@
 			</mx:AddChild>
 			<mx:AddChild position="lastChild">
 				<mx:Canvas x="16.25" y="125.5" width="247.54999" height="70.5" styleName="canvasMod" id="cnvPrestamo">
-					<mx:Label id="lblCiclo" x="142.5" y="10" text="Ciclo" width="81" height="20"/>
-					<mx:Label id="lblGrupo" x="29.5" y="10" text="Número de Grupo" width="114.3" height="20"/>
-					<mx:TextInput id="txtGrupo" x="29.5" y="28.5" maxChars="6" restrict="0-9" enter="ejecuta()"/>
-					<mx:TextInput id="txtCiclo" x="142.5" y="28.5" width="45" maxChars="2" restrict="0-9" enter="ejecuta()"/>
+					<mx:Label id="lblCiclo" x="159.25" y="10" text="Ciclo"/>
+					<mx:Label id="lblAcred" x="46.25" y="10" text="Código"/>
+					<mx:TextInput id="txtAcred" x="46.25" y="28.5" width="70" maxChars="6" restrict="0-9" enter="ejecuta()"/>
+					<mx:TextInput id="txtCiclo" x="159.25" y="28.5" width="40" maxChars="2" restrict="0-9" enter="ejecuta()"/>
 				</mx:Canvas>
 			</mx:AddChild>
 			<mx:AddChild position="lastChild">
@@ -62,29 +62,30 @@
 			import mx.containers.TitleWindow;	
 			import mx.controls.Alert;
 			import mx.core.Application;
-			import mx.effects.easing.Elastic;		
+			import mx.effects.easing.Elastic;	
 			import mx.managers.PopUpManager;
 			import mx.rpc.events.ResultEvent;
 			import mx.rpc.events.FaultEvent;
 			import mx.rpc.soap.WebService;
 			import mx.utils.ObjectUtil;
 			
-			private var global:Globales;
-			private var permiso:Permisos;
-			public var wsMS:WebService;
 			public var titulo:String;
 			private var du:Utils;
+			private var global:Globales;
+			private var permiso:Permisos;
 			
 			private var tipoMovObj:ArrayCollection = new ArrayCollection();
 			
 			//funcion que ejecuta el proceso de modificacion de prestamo
 			public function ejecuta():void{
 				if(valida()){
-					initConexion();
+					var wsMS:WebService = new WebService;
+					
+					du.initWsMS(wsMS);
 					du.sCursor();
 					
 					var tipo:int = int(cboTipoMov.selectedItem.tipo);
-					var grupo:String = txtGrupo.text;
+					var acred:String = txtAcred.text;
 					var ciclo:String = txtCiclo.text;
 					var fecha:String;
 					
@@ -110,35 +111,37 @@
 						else
 							du.mostrarMensaje(res.substr(2, res.length),titulo,4,null,null,global.iAlert);		
 					});
-					wsMS.setAccionModPrn.send(tipo, grupo, ciclo, "G", fecha, global.obtenerUsuario());
+					wsMS.setAccionModPrn.send(tipo, acred, ciclo, "I", fecha, global.obtenerUsuario());
 				}
 			}
 			
 			public function formateaTipoMov():void{
-				var oItem:Object
 				var perfil:String = global.obtenerCadPerfil();
+				var oItem:Object;
+				var item:Array = new Array;
 				
 				oItem = new Object();
 				oItem.tipo = 0;
 				oItem.state = "";	
 				oItem.nombre = "--Seleccionar--";
-				tipoMovObj.addItem(oItem);
+				item.push(oItem);
 				
-				if(permiso.permisosDesautoriza(Application.application.PERFIL_ID)){
+				if(permiso.permisosDesautoriza(global.obtenerArrayPerfil())){
 					oItem = new Object();
 					oItem.tipo = 1;
 					oItem.id = "desautoriza";	
 					oItem.nombre = "Desautorización";
-					tipoMovObj.addItem(oItem);
+					item.push(oItem);
 				}
 				
-				if(permiso.permisosModFecDes(Application.application.PERFIL_ID)){
+				if(permiso.permisosModFecDes(global.obtenerArrayPerfil())){
 					oItem = new Object();
 					oItem.tipo = 2;
 					oItem.id = "desembolso";	
 					oItem.nombre = "Modificación Fecha";
-					tipoMovObj.addItem(oItem);
+					item.push(oItem);
 				}
+				tipoMovObj = new ArrayCollection(item);
 			}			
 						
 			public function initApp():void{
@@ -151,33 +154,27 @@
 				cboTipoMov.dataProvider = tipoMovObj;
 			}		
 			
-			public function initConexion():void{				
-				wsMS = new WebService();			
-				wsMS.wsdl = Application.application.wsStr.wsdlServ.toString();
-				wsMS.loadWSDL();
-			}	
-		
 			public function limpiar():void{
-				txtGrupo.text = "";
+				txtAcred.text = "";
 				txtCiclo.text = "";
-				txtGrupo.setFocus();
+				txtAcred.setFocus();
 				if(currentState == "desembolso")
 					dtfFecha.selectedDate = null;
 				cboTipoMov.selectedIndex = 0;
-				modificaEstado(); 
+				modificarEstado(); 
 			}
 			
-			public function modificaEstado():void{
+			public function modificarEstado():void{
 				this.currentState = cboTipoMov.selectedItem.id;
 			}
 				
 			public function valida():Boolean{
-				if(txtGrupo.text == ""){
-					du.mostrarMensaje("Capture el número de grupo.",titulo,4,null,null,global.iAlert);
+				if(txtAcred.text == ""){
+					du.mostrarMensaje("Capture el código del acreditado.",titulo,4,null,null,global.iAlert);
 					return false;
 				}
 				if(txtCiclo.text == ""){
-					du.mostrarMensaje("Capture el ciclo del préstamo.",titulo,4,null,null,global.iAlert);
+					du.mostrarMensaje("Capture el ciclo del crédito.",titulo,4,null,null,global.iAlert);
 					return false;
 				}
 				if(this.currentState == "desembolso" && dtfFecha.selectedDate == null){
@@ -190,7 +187,7 @@
 	</mx:Script>
 	<mx:Label id="lblTitulo" x="16.5" y="10" width="247" fontSize="12" fontWeight="bold" fontStyle="italic"/>
 	<mx:Canvas x="16.5" y="57" width="247.5" height="41" id="cnvTipoMov" styleName="canvasMod">
-		<mx:ComboBox id="cboTipoMov" x="10" y="7" width="227.5" labelField="nombre" change="modificaEstado()">	
+		<mx:ComboBox id="cboTipoMov" x="10" y="7" width="227.5" labelField="nombre" change="modificarEstado()">	
 		</mx:ComboBox>
 	</mx:Canvas>
 	<mx:Label x="16.5" y="39" text="Tipo de Movimiento" width="124.25"/>
